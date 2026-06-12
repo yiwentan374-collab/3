@@ -1,0 +1,23 @@
+name: Build Windows EXE
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install deps
+        run: pip install pillow pyinstaller
+      - name: build exe
+        run: pyinstaller pet.spec --clean --noconfirm
+      - name: upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: BichonPet-exe
+          path: dist/BichonPet.exe
